@@ -1,0 +1,466 @@
+---
+import { t } from '../i18n/utils';
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+// Chat translations
+const chatStatus = t('chat', 'status', locale);
+const chatWelcome = t('chat', 'welcome', locale);
+const chatPlaceholder = t('chat', 'placeholder', locale);
+const chatError = t('chat', 'error', locale);
+---
+
+<div id="chatBubble" class="chat-bubble-container" data-webhook-url={import.meta.env.N8N_WEBHOOK_URL} data-locale={locale}>
+  <button 
+    id="chatToggle" 
+    class="chat-toggle" 
+    aria-label="Open chat"
+  >
+    <img src="/images/robot-chat.svg" alt="Robot chat" class="chat-icon" />
+    <span id="chatBadge" class="chat-badge"></span>
+  </button>
+
+  <div id="chatWindow" class="chat-window">
+    <div class="chat-header">
+      <div class="chat-header-content">
+        <div class="chat-avatar">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="chat-header-text">
+          <span class="chat-title">{chatStatus}</span>
+        </div>
+      </div>
+      <button id="closeChat" class="close-chat" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div id="chatMessages" class="chat-messages" data-lenis-prevent>
+      <div class="chat-message chat-message-system">
+        {chatWelcome}
+      </div>
+    </div>
+    <div class="chat-input-container">
+      <input 
+        type="text" 
+        id="chatInput" 
+        class="chat-input" 
+        placeholder={chatPlaceholder}
+        disabled
+      />
+      <button id="sendChat" class="chat-send" disabled>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .chat-bubble-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    pointer-events: auto;
+  }
+
+  .chat-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #5b61f6;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(91, 97, 246, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    pointer-events: auto;
+  }
+
+  .chat-toggle:hover {
+    background: #4f55e0;
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(91, 97, 246, 0.5);
+  }
+
+  .chat-toggle:active {
+    transform: scale(0.95);
+  }
+
+  .chat-icon {
+    display: block;
+  }
+
+  .chat-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: #f43f5e;
+    border-radius: 50%;
+    border: 2px solid #5b61f6;
+  }
+
+  .chat-window {
+    width: 320px;
+    max-height: 500px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .chat-window.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .chat-header {
+    padding: 16px;
+    background: #5b61f6;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chat-header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chat-avatar {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chat-avatar svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .chat-header-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chat-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .chat-status {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  .close-chat {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    pointer-events: auto;
+  }
+
+  .close-chat:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chat-messages::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .chat-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+
+  .chat-message {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .chat-message-system {
+    align-self: flex-start;
+    background: white;
+    color: #374151;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  .chat-message-user {
+    align-self: flex-end;
+    background: #5b61f6;
+    color: white;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .chat-input-container {
+    padding: 16px;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 12px;
+  }
+
+  .chat-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .chat-input:focus {
+    border-color: #5b61f6;
+  }
+
+  .chat-send {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #5b61f6;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    pointer-events: auto;
+  }
+
+  .chat-send:hover:not(:disabled) {
+    background: #4f55e0;
+  }
+
+  .chat-send:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 480px) {
+    .chat-bubble-container {
+      bottom: 16px;
+      right: 16px;
+    }
+
+    .chat-toggle {
+      width: 52px;
+      height: 52px;
+    }
+
+    .chat-window {
+      width: 100%;
+      max-width: 300px;
+      max-height: 70vh;
+    }
+  }
+</style>
+
+<script is:inline client:load>
+  (function() {
+    'use strict';
+    
+    // Get DOM elements
+    var chatToggle = document.getElementById('chatToggle');
+    var closeChat = document.getElementById('closeChat');
+    var chatWindow = document.getElementById('chatWindow');
+    var chatInput = document.getElementById('chatInput');
+    var sendChat = document.getElementById('sendChat');
+    var chatMessages = document.getElementById('chatMessages');
+
+    // Check if elements exist (SSR-safe) - early return on failure
+    if (!chatToggle || !chatWindow || !chatInput || !sendChat || !chatMessages) {
+      console.warn('ChatBubble: Missing required elements');
+      return;
+    }
+
+    // Get locale from data attribute
+    var chatContainer = document.getElementById('chatBubble');
+    var locale = chatContainer && chatContainer.dataset ? chatContainer.dataset.locale : 'en';
+
+    // Direct n8n webhook call - get from data attribute set by Astro
+    var webhookUrl = (chatContainer && chatContainer.dataset && chatContainer.dataset.webhookUrl) || 'http://localhost:5678/webhook/3ebebf88-eaab-4dfc-a5e5-ade625da18a3/chat';
+
+    // Chat messages translations
+    var chatMessagesTrans = {
+      en: {
+        welcome: 'Hello! How can I help you?',
+        error: 'An error occurred while sending the message. Please try again later.',
+      },
+      vi: {
+        welcome: 'Xin chào! Tôi có thể giúp gì cho bạn?',
+        error: 'Có lỗi xảy ra khi gửi tin nhắn. Vui lòng thử lại sau.',
+      }
+    };
+
+    var messages = chatMessagesTrans[locale] || chatMessagesTrans.en;
+
+    // Toggle chat window
+    function toggleChat() {
+      chatWindow.classList.toggle('active');
+      if (chatWindow.classList.contains('active')) {
+        chatInput.disabled = false;
+        sendChat.disabled = false;
+        chatInput.focus();
+      } else {
+        chatInput.disabled = true;
+        sendChat.disabled = true;
+      }
+    }
+
+    function handleEnter(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    }
+
+    // Send message
+    function sendMessage() {
+      var message = chatInput.value.trim();
+      if (!message) return;
+
+      // Add user message
+      addMessage(message, 'user');
+      chatInput.value = '';
+      chatInput.disabled = true;
+      sendChat.disabled = true;
+
+      // Send to n8n webhook
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', webhookUrl, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      
+      xhr.onload = function() {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var data = JSON.parse(xhr.responseText);
+            if (data && data.response) {
+              addMessage(data.response, 'system');
+            }
+          } catch (parseError) {
+            console.error('Failed to parse response:', parseError);
+            addMessage(messages.error, 'system');
+          }
+        } else {
+          addMessage(messages.error, 'system');
+        }
+        chatInput.disabled = false;
+        sendChat.disabled = false;
+        chatInput.focus();
+      };
+      
+      xhr.onerror = function() {
+        console.error('Request failed:', xhr.statusText);
+        addMessage(messages.error, 'system');
+        chatInput.disabled = false;
+        sendChat.disabled = false;
+        chatInput.focus();
+      };
+      
+      xhr.send(JSON.stringify({
+        message: message,
+        timestamp: new Date().toISOString(),
+        page: {
+          url: window.location.href,
+          title: document.title
+        }
+      }));
+    }
+
+    function addMessage(text, type) {
+      var messageDiv = document.createElement('div');
+      messageDiv.className = 'chat-message chat-message-' + type;
+      messageDiv.textContent = text;
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Setup event listeners safely - runs every time but uses idempotent remove/add
+    function setupEventListeners() {
+      // Remove existing listeners first for idempotency
+      chatToggle.removeEventListener('click', toggleChat);
+      closeChat.removeEventListener('click', toggleChat);
+      sendChat.removeEventListener('click', sendMessage);
+      chatInput.removeEventListener('keypress', handleEnter);
+
+      // Add new listeners
+      chatToggle.addEventListener('click', toggleChat);
+      closeChat.addEventListener('click', toggleChat);
+      sendChat.addEventListener('click', sendMessage);
+      chatInput.addEventListener('keypress', handleEnter);
+    }
+
+    // Run setup
+    setupEventListeners();
+  })();
+</script>

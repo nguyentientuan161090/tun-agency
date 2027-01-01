@@ -1,0 +1,106 @@
+---
+---
+
+<button 
+  id="backToTop" 
+  class="back-to-top" 
+  aria-label="Back to top"
+>
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 19V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 12L12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    bottom: 100px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #5b61f6;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(91, 97, 246, 0.3);
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    z-index: 45;
+  }
+
+  .back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    background: #4f55e0;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(91, 97, 246, 0.4);
+  }
+
+  .back-to-top .arrow {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .back-to-top {
+      bottom: 80px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>
+
+<script is:inline client:load>
+  (function() {
+    'use strict';
+    
+    var backToTopBtn = document.getElementById('backToTop');
+    
+    if (!backToTopBtn) {
+      console.warn('BackToTop: Button element not found');
+      return;
+    }
+    
+    // Show/hide button on scroll
+    function handleScroll() {
+      var scrollThreshold = 300;
+      if (window.scrollY > scrollThreshold) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    }
+
+    // Smooth scroll to top
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // Safe event listeners with idempotency
+    function setupEventListeners() {
+      window.removeEventListener('scroll', handleScroll);
+      backToTopBtn.removeEventListener('click', scrollToTop);
+      
+      window.addEventListener('scroll', handleScroll);
+      backToTopBtn.addEventListener('click', scrollToTop);
+    }
+
+    // Run setup
+    setupEventListeners();
+  })();
+</script>

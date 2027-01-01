@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import Projects from '../../components/Projects.astro';
+import Footer from '../../components/Footer.astro';
+import { locales, defaultLocale } from '../../lib/i18n';
+import translations from '../../i18n/ui';
+
+const locale = 'vi';
+const isDefault = locale === defaultLocale;
+const alternateLocales = locales.filter(loc => loc !== locale);
+
+// Get translations for current locale
+const navTranslations = translations[locale].nav;
+const heroTranslations = translations[locale].hero;
+const aboutTranslations = translations[locale].about;
+const projectsTranslations = translations[locale].projects;
+const footerTranslations = translations[locale].footer;
+---
+
+<Layout 
+  title="TuanNT - Fullstack Developer & AI Engineer | tun.agency" 
+  description="End-to-end development of Websites, Hybrid Apps, AI Assistants, and workflow automations."
+  locale={locale}
+>
+  <Navbar 
+    locale={locale} 
+    alternateLocales={alternateLocales} 
+    navTranslations={navTranslations}
+  />
+  <Hero 
+    locale={locale} 
+    heroTranslations={heroTranslations}
+  />
+  <About 
+    locale={locale} 
+    aboutTranslations={aboutTranslations}
+  />
+  <Projects 
+    locale={locale} 
+    projectsTranslations={projectsTranslations}
+  />
+  <Footer 
+    locale={locale} 
+    footerTranslations={footerTranslations}
+  />
+</Layout>

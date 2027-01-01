@@ -1,11 +1,40 @@
 ---
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+  alternateLocales?: Locale[];
+  navTranslations?: {
+    home: string;
+    about: string;
+    projects: string;
+    contact: string;
+  };
+}
+
+const { 
+  locale = 'en', 
+  alternateLocales = [], 
+  navTranslations = { home: 'HOME', about: 'ABOUT', projects: 'PROJECTS', contact: 'Contact' } 
+} = Astro.props;
+
+// Determine links for current locale
+const homeLink = locale === 'en' ? '/#home' : '/vi/#home';
+const aboutLink = locale === 'en' ? '/#about' : '/vi/#about';
+const projectsLink = locale === 'en' ? '/#projects' : '/vi/#projects';
+const contactLink = locale === 'en' ? '/#contact' : '/vi/#contact';
+
+// Determine language switcher link and label
+const switcherLink = locale === 'en' ? '/vi/#home' : '/#home';
+const switcherLabel = locale === 'en' ? 'VI' : 'EN';
+const switcherCountry = locale === 'en' ? 'us' : 'vn';
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0d1025]/80 backdrop-blur-md">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+      <a href="/#home" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
         <div class="w-8 h-8 bg-[#5b61f6] rounded-lg flex items-center justify-center">
           <span class="text-white text-sm font-bold">TN</span>
         </div>
@@ -14,29 +43,33 @@
       
       <!-- Desktop Menu -->
       <div class="hidden md:flex items-center gap-8">
-        <a href="#home" class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide">
-          HOME
+        <a href={homeLink} class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide">
+          {navTranslations.home}
         </a>
-        <a href="#about" class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide">
-          ABOUT
+        <a href={aboutLink} class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide">
+          {navTranslations.about}
         </a>
-        <a href="#projects" class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide">
-          PROJECTS
+        <a href={projectsLink} class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide">
+          {navTranslations.projects}
         </a>
       </div>
       
       <div class="hidden md:flex items-center gap-4">
         <!-- Language Icon -->
-        <button class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center hover:opacity-90 transition-opacity">
-          <span class="text-white text-lg">🇻🇳</span>
-        </button>
+        <a 
+          href={switcherLink}
+          class="w-8 h-8 rounded-full bg-[#5b61f6] flex items-center justify-center hover:bg-[#4f55e0] transition-colors"
+          aria-label="Switch language"
+        >
+          <span class="text-white text-sm font-bold">{switcherLabel}</span>
+        </a>
         
         <!-- CTA Button -->
         <a 
-          href="#contact" 
+          href={contactLink} 
           class="px-5 py-2 bg-[#5b61f6] text-white text-sm font-semibold rounded-full hover:bg-[#4f55e0] transition-colors"
         >
-          Contact
+          {navTranslations.contact}
         </a>
       </div>
       

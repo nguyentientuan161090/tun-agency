@@ -1,5 +1,19 @@
 ---
 // src/components/Footer.astro
+
+interface Props {
+  locale?: string;
+  footerTranslations?: {
+    copyright: string;
+  };
+}
+
+const { 
+  locale = 'en',
+  footerTranslations = {
+    copyright: 'Copyright © 2027 · TuanNT · All rights reserved',
+  }
+} = Astro.props;
 ---
 
 <footer id="contact" class="relative bg-gradient-to-br from-[#1e2e8f] via-[#2c3ca8] to-[#0f132e] text-white py-12 overflow-hidden">
@@ -47,7 +61,7 @@
       <!-- Copyright -->
       <div class="pt-4 border-t border-white/10">
         <p class="text-xs text-white/50">
-          Copyright © 2027 · TuanNT · All rights reserved
+          {footerTranslations.copyright}
         </p>
       </div>
     </div>

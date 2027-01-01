@@ -1,5 +1,55 @@
 ---
 import TechStackIcons from '../components/TechStackIcons.astro';
+
+interface Props {
+  locale?: string;
+  heroTranslations?: {
+    badgeFullstack: string;
+    badgeAI: string;
+    badgeEngineer: string;
+    headline1: string;
+    headline2: string;
+    headline3: string;
+    headline4: string;
+    headline5: string;
+    subtitle: string;
+    aboutBtn: string;
+    viewProjectsBtn: string;
+    experienceTitle: string;
+    strong: string;
+    familiar: string;
+    basic: string;
+    technologiesTitle: string;
+    lowCode: string;
+    highCode: string;
+    cloud: string;
+  };
+}
+
+const { 
+  locale = 'en',
+  heroTranslations = {
+    badgeFullstack: 'FULLSTACK',
+    badgeAI: 'AI',
+    badgeEngineer: 'ENGINEER',
+    headline1: 'Website,',
+    headline2: 'Hybrid App,',
+    headline3: 'AI Assistant',
+    headline4: 'and workflow',
+    headline5: 'Automation',
+    subtitle: '"End-to-end development of Websites, Hybrid Apps, AI Assistants, and workflow automations."',
+    aboutBtn: 'About',
+    viewProjectsBtn: 'View Projects',
+    experienceTitle: '8+ Years of Experience',
+    strong: 'Strong:',
+    familiar: 'Familiar:',
+    basic: 'Basic:',
+    technologiesTitle: '10+ Technologies',
+    lowCode: 'Low-code & Automation:',
+    highCode: 'High-code:',
+    cloud: 'Cloud:',
+  }
+} = Astro.props;
 ---
 
 <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden">
@@ -16,26 +66,26 @@ import TechStackIcons from '../components/TechStackIcons.astro';
       <!-- Left Column: Badge, Headline, Subtitle, CTA -->
       <div class="lg:col-span-4 space-y-6">
         <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#5b61f6]">
-          <span class="text-xs font-medium tracking-wider">FULLSTACK</span>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#5b61f6] hero-enter hero-enter-delay-1">
+          <span class="text-xs font-medium tracking-wider">{heroTranslations.badgeFullstack}</span>
           <span class="text-[#5b61f6]/60">·</span>
-          <span class="text-xs font-medium tracking-wider">AI</span>
+          <span class="text-xs font-medium tracking-wider">{heroTranslations.badgeAI}</span>
           <span class="text-[#5b61f6]/60">·</span>
-          <span class="text-xs font-medium tracking-wider">ENGINEER</span>
+          <span class="text-xs font-medium tracking-wider">{heroTranslations.badgeEngineer}</span>
         </div>
         
         <!-- Headline -->
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-medium text-white leading-[1.08] tracking-tight">
-          Website,<br />
-          Hybrid App,<br />
-          AI Assistant<br />
-          and workflow<br />
-          Automation
+          {heroTranslations.headline1}<br />
+          {heroTranslations.headline2}<br />
+          {heroTranslations.headline3}<br />
+          {heroTranslations.headline4}<br />
+          {heroTranslations.headline5}
         </h1>
         
         <!-- Subtitle -->
         <p class="text-lg text-white/80 font-light leading-relaxed max-w-lg">
-          "End-to-end development of Websites, Hybrid Apps, AI Assistants, and workflow automations."
+          {heroTranslations.subtitle}
         </p>
         
         <!-- CTA Buttons -->
@@ -44,13 +94,13 @@ import TechStackIcons from '../components/TechStackIcons.astro';
             href="#about" 
             class="px-6 py-3 bg-[#5b61f6] text-white text-sm font-medium rounded-full hover:bg-[#4f55e0] transition-all"
           >
-            About
+            {heroTranslations.aboutBtn}
           </a>
           <a 
             href="#projects" 
             class="px-6 py-3 bg-white text-[#0f132e] text-sm font-medium rounded-full hover:bg-gray-100 transition-all"
           >
-            View Projects
+            {heroTranslations.viewProjectsBtn}
           </a>
         </div>
       </div>
@@ -99,11 +149,11 @@ import TechStackIcons from '../components/TechStackIcons.astro';
                   <polyline points="71,74 68,77 71,80"></polyline>
                 </svg>
               </div>
-              <h3 class="text-xl lg:text-2xl font-medium text-white text-center lg:text-left">8+ Years of Experience</h3>
+              <h3 class="text-xl lg:text-2xl font-medium text-white text-center lg:text-left">{heroTranslations.experienceTitle}</h3>
               <div class="space-y-2 text-sm text-white/70">
-                <div><span class="font-medium text-white">Strong:</span> OOP, SOLID, Design Patterns</div>
-                <div><span class="font-medium text-white">Familiar:</span> Git, SQL, RAG, AI Agent</div>
-                <div><span class="font-medium text-white">Basic:</span> Docker, Linux, Harness</div>
+                <div><span class="font-medium text-white">{heroTranslations.strong}</span> OOP, SOLID, Design Patterns</div>
+                <div><span class="font-medium text-white">{heroTranslations.familiar}</span> Git, SQL, RAG, AI Agent</div>
+                <div><span class="font-medium text-white">{heroTranslations.basic}</span> Docker, Linux, Harness</div>
               </div>
             </div>
           </div>
@@ -118,25 +168,16 @@ import TechStackIcons from '../components/TechStackIcons.astro';
               <TechStackIcons />
             </div>
             
-            <h3 class="text-xl font-medium text-white">10+ Technologies</h3>
+            <h3 class="text-xl font-medium text-white">{heroTranslations.technologiesTitle}</h3>
             <div class="space-y-2 text-sm text-white/70">
-              <div><span class="font-medium text-white">Low-code & Automation:</span> n8n, OS</div>
-              <div><span class="font-medium text-white">High-code:</span> Symfony, Vue.js, ...</div>
-              <div><span class="font-medium text-white">Cloud:</span> Firebase, AWS, ...</div>
+              <div><span class="font-medium text-white">{heroTranslations.lowCode}</span> n8n, OS</div>
+              <div><span class="font-medium text-white">{heroTranslations.highCode}</span> Symfony, Vue.js, ...</div>
+              <div><span class="font-medium text-white">{heroTranslations.cloud}</span> Firebase, AWS, ...</div>
             </div>
           </div>
         </div>
       </div>
       
-    </div>
-  </div>
-  
-  <!-- Floating Bot Illustration (bottom right) -->
-  <div class="hidden lg:block absolute bottom-8 right-8 z-20">
-    <div class="w-16 h-16 bg-[#5b61f6] rounded-full flex items-center justify-center shadow-2xl">
-      <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
-      </svg>
     </div>
   </div>
 </section>

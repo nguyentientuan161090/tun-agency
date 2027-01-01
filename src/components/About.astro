@@ -1,5 +1,39 @@
 ---
 // src/components/About.astro
+
+interface Props {
+  locale?: string;
+  aboutTranslations?: {
+    badge: string;
+    title1: string;
+    title2: string;
+    quote: string;
+    description: string;
+    coreTitle: string;
+    genAI: string;
+    backend: string;
+    frontend: string;
+    emailLabel: string;
+    sendBtn: string;
+  };
+}
+
+const { 
+  locale = 'en',
+  aboutTranslations = {
+    badge: 'ABOUT',
+    title1: 'From Web Development',
+    title2: 'to AI & Automation',
+    quote: '"Applied in the right places, AI frees teams from mechanical work, so they can give their attention to what truly matters."',
+    description: "I'm a full-stack engineer with 8+ years of experience, from PHP/Symfony and Vue/Quasar to low-code (OutSystems), including Tech Lead roles. Today I build enterprise AI assistants (RAG with Python and Qdrant) and workflow automations with n8n.",
+    coreTitle: 'Core Areas:',
+    genAI: 'GenAI & Automation',
+    backend: 'Backend & Cloud Services',
+    frontend: 'Frontend & Low-code',
+    emailLabel: 'Email:',
+    sendBtn: 'Send',
+  }
+} = Astro.props;
 ---
 
 <section id="about" class="relative bg-[#eff0fb] text-[#1e1f2b] py-20 overflow-hidden">
@@ -21,7 +55,7 @@
         <div class="relative -mt-16 mx-auto w-[90%]">
           <div class="bg-[#6366f1] text-white rounded-2xl p-6 shadow-xl text-center">
             <p class="text-base leading-relaxed">
-              "Applied in the right places, AI frees teams from mechanical work, so they can give their attention to what truly matters."
+              "{aboutTranslations.quote}"
             </p>
           </div>
         </div>
@@ -34,18 +68,18 @@
           <svg class="w-4 h-4 text-[#6366f1]" fill="currentColor" viewBox="0 0 20 20">
             <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
           </svg>
-          <span class="text-xs font-bold text-[#6366f1] tracking-wider">ABOUT</span>
+          <span class="text-xs font-bold text-[#6366f1] tracking-wider">{aboutTranslations.badge}</span>
         </div>
         
         <!-- Headline -->
         <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e1f2b] leading-tight">
-          From Web Development<br />
-          to AI & Automation
+          {aboutTranslations.title1}<br />
+          {aboutTranslations.title2}
         </h2>
         
         <!-- Description -->
         <p class="text-base text-[#4b5563] leading-relaxed">
-          I'm a full-stack engineer with 8+ years of experience, from PHP/Symfony and Vue/Quasar to low-code (OutSystems), including Tech Lead roles. Today I build enterprise AI assistants (RAG with Python and Qdrant) and workflow automations with n8n.
+          {aboutTranslations.description}
         </p>
         
         <!-- Bottom Row: Small Illustration + Core Areas -->
@@ -61,24 +95,24 @@
           
           <!-- Core Areas List -->
           <div class="space-y-3">
-            <h3 class="text-lg font-bold text-[#1e1f2b] mb-3">Core Areas:</h3>
+            <h3 class="text-lg font-bold text-[#1e1f2b] mb-3">{aboutTranslations.coreTitle}</h3>
             <div class="flex items-start gap-2 text-sm text-[#4b5563]">
               <svg class="w-5 h-5 text-[#6366f1] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
               </svg>
-              <span>GenAI & Automation</span>
+              <span>{aboutTranslations.genAI}</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-[#4b5563]">
               <svg class="w-5 h-5 text-[#6366f1] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
               </svg>
-              <span>Backend & Cloud Services</span>
+              <span>{aboutTranslations.backend}</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-[#4b5563]">
               <svg class="w-5 h-5 text-[#6366f1] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
               </svg>
-              <span>Frontend & Low-code</span>
+              <span>{aboutTranslations.frontend}</span>
             </div>
           </div>
         </div>
@@ -89,13 +123,13 @@
             <svg class="w-5 h-5 text-[#6366f1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
-            <span class="text-sm font-medium text-[#1e1f2b]">Email: <a href="mailto:contact@tun.agency" class="hover:text-[#6366f1]">contact@tun.agency</a></span>
+            <span class="text-sm font-medium text-[#1e1f2b]">{aboutTranslations.emailLabel} <a href="mailto:contact@tun.agency" class="hover:text-[#6366f1]">contact@tun.agency</a></span>
           </div>
           <a 
             href="mailto:contact@tun.agency" 
             class="px-6 py-2 bg-[#6366f1] text-white text-sm font-semibold rounded-full hover:bg-[#5558e3] transition-colors"
           >
-            Send
+            {aboutTranslations.sendBtn}
           </a>
         </div>
       </div>

@@ -1,16 +1,20 @@
 ---
 import '../styles/global.css';
+import BackToTop from '../components/BackToTop.astro';
+import ChatBubble from '../components/ChatBubble.astro';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  locale?: string;
 }
 
 const {
   title = 'TuanNT - Fullstack Developer & AI Engineer',
   description = 'End-to-end development of Websites, Hybrid Apps, AI Assistants, and workflow automations.',
-  image = '/og-image.jpg'
+  image = '/og-image.jpg',
+  locale = 'en'
 } = Astro.props;
 
 const siteUrl = Astro.site?.href || 'https://tun.agency';
@@ -19,7 +23,7 @@ const imageURL = new URL(image, siteUrl);
 ---
 
 <!doctype html>
-<html lang="vi">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,30 +57,70 @@ const imageURL = new URL(image, siteUrl);
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <BackToTop />
+    <ChatBubble />
     <slot />
     
     <!-- Lenis Smooth Scroll -->
-    <script>
-      import Lenis from 'lenis';
-      
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        gestureOrientation: 'vertical',
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        smoothTouch: false,
-        touchMultiplier: 2,
-        infinite: false,
-      });
+    <script is:inline client:load>
+      (function() {
+        // Singleton pattern to ensure only one Lenis instance
+        if (window.__LENIS_INSTALLED__) {
+          console.log('Lenis already installed, skipping');
+          return;
+        }
+        
+        try {
+          // Load Lenis from CDN
+          var script = document.createElement('script');
+          script.src = 'https://unpkg.com/lenis@1.0.42';
+          
+          script.onload = function() {
+            try {
+              if (!window.Lenis) {
+                console.error('Lenis global not found after script load');
+                return;
+              }
+              
+              // Create single instance
+              window.__LENIS_INSTANCE__ = new window.Lenis({
+                duration: 1.2,
+                easing: function(t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+                orientation: 'vertical',
+                gestureOrientation: 'vertical',
+                smoothWheel: true,
+                wheelMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+                autoRaf: false,
+              });
 
-      function raf(time: number) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-
-      requestAnimationFrame(raf);
+              // Attach raf loop
+              function raf(time) {
+                window.__LENIS_INSTANCE__.raf(time);
+                requestAnimationFrame(raf);
+              }
+              requestAnimationFrame(raf);
+              
+              window.__LENIS_INSTALLED__ = true;
+              console.log('Lenis initialized successfully');
+              
+            } catch (lenisError) {
+              console.error('Failed to create Lenis instance:', lenisError);
+            }
+          };
+          
+          script.onerror = function() {
+            console.error('Failed to load Lenis script from CDN');
+          };
+          
+          document.head.appendChild(script);
+          
+        } catch (error) {
+          console.error('Lenis setup failed:', error);
+        }
+      })();
     </script>
   </body>
 </html>
