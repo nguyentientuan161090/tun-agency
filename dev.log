@@ -1,0 +1,10 @@
+npm notice run tun-agency@0.0.1 dev
+npm notice run astro dev --host 0.0.0.0
+11:23:30 [vite] connected.
+11:23:30 [types] Generated 0ms
+11:23:30 [vite] connected.
+11:23:30 [vite] Re-optimizing dependencies because lockfile has changed
+ astro  v7.5.8 ready in 98 ms
+┃ Local    http://localhost:4321/
+┃ Network  http://192.168.1.19:4321/
+11:23:30 watching for file changes...

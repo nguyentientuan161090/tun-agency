@@ -1,0 +1,105 @@
+---
+// src/components/About.astro
+---
+
+<section id="about" class="relative bg-[#eff0fb] text-[#1e1f2b] py-20 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column - Illustration + Quote Card -->
+      <div class="lg:col-span-5 relative">
+        <!-- Main Illustration -->
+        <div class="relative rounded-3xl overflow-hidden bg-white/50 mb-6">
+          <img 
+            src="/images/about.webp" 
+            alt="Tech workspace illustration" 
+            class="w-full h-auto"
+          />
+        </div>
+        
+        <!-- Quote Card - Overlapping bottom -->
+        <div class="relative -mt-16 mx-auto w-[90%]">
+          <div class="bg-[#6366f1] text-white rounded-2xl p-6 shadow-xl text-center">
+            <p class="text-base leading-relaxed">
+              "Applied in the right places, AI frees teams from mechanical work, so they can give their attention to what truly matters."
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column - Content -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm">
+          <svg class="w-4 h-4 text-[#6366f1]" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+          </svg>
+          <span class="text-xs font-bold text-[#6366f1] tracking-wider">ABOUT</span>
+        </div>
+        
+        <!-- Headline -->
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-[#1e1f2b] leading-tight">
+          From Web Development<br />
+          to AI & Automation
+        </h2>
+        
+        <!-- Description -->
+        <p class="text-base text-[#4b5563] leading-relaxed">
+          I'm a full-stack engineer with 8+ years of experience, from PHP/Symfony and Vue/Quasar to low-code (OutSystems), including Tech Lead roles. Today I build enterprise AI assistants (RAG with Python and Qdrant) and workflow automations with n8n.
+        </p>
+        
+        <!-- Bottom Row: Small Illustration + Core Areas -->
+        <div class="grid md:grid-cols-2 gap-6 pt-4">
+          <!-- Small Illustration -->
+          <div class="bg-gradient-to-br from-[#ddd6fe] to-[#c7d2fe] rounded-2xl p-6 flex items-center justify-center">
+            <img 
+              src="/images/about-secondary.svg" 
+              alt="AI and automation" 
+              class="object-contain"
+            />
+          </div>
+          
+          <!-- Core Areas List -->
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-[#1e1f2b] mb-3">Core Areas:</h3>
+            <div class="flex items-start gap-2 text-sm text-[#4b5563]">
+              <svg class="w-5 h-5 text-[#6366f1] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>GenAI & Automation</span>
+            </div>
+            <div class="flex items-start gap-2 text-sm text-[#4b5563]">
+              <svg class="w-5 h-5 text-[#6366f1] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Backend & Cloud Services</span>
+            </div>
+            <div class="flex items-start gap-2 text-sm text-[#4b5563]">
+              <svg class="w-5 h-5 text-[#6366f1] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Frontend & Low-code</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Box -->
+        <div class="bg-white rounded-full p-2 pl-5 flex items-center justify-between shadow-sm max-w-lg">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-[#6366f1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            <span class="text-sm font-medium text-[#1e1f2b]">Email: <a href="mailto:contact@tun.agency" class="hover:text-[#6366f1]">contact@tun.agency</a></span>
+          </div>
+          <a 
+            href="mailto:contact@tun.agency" 
+            class="px-6 py-2 bg-[#6366f1] text-white text-sm font-semibold rounded-full hover:bg-[#5558e3] transition-colors"
+          >
+            Send
+          </a>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>

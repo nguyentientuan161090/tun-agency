@@ -1,0 +1,62 @@
+---
+// Props for customization (optional)
+const { size = 48, className = "" } = Astro.props;
+---
+
+<div class={`flex items-center -space-x-3 ${className}`}>
+  {/* n8n - Nodes pink/red */}
+  <div 
+    class="bg-white border-2 border-[#10142a] rounded-full flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform cursor-pointer overflow-hidden w-12 h-12"
+    title="n8n - Workflow Automation"
+  >
+    <img src="/images/stack/n8n.webp" alt="n8n workflow automation" class="object-contain" loading="lazy" />
+  </div>
+
+  {/* OutSystems - Red/Orange circle with hole */}
+  <div 
+    class="bg-white border-2 border-[#10142a] rounded-full flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform cursor-pointer overflow-hidden w-12 h-12"
+    title="OutSystems - Low-code Platform"
+  >
+    <img src="/images/stack/outsystems.webp" alt="OutSystems low-code platform" class="object-contain" loading="lazy" />
+  </div>
+
+  {/* Symfony - Black circle with "sf" handwritten style */}
+  <div 
+    class="bg-white border-2 border-[#10142a] rounded-full flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform cursor-pointer overflow-hidden w-12 h-12"
+    title="Symfony - PHP Framework"
+  >
+    <img src="/images/stack/symfony.webp" alt="Symfony PHP framework" class="object-contain" loading="lazy" />
+  </div>
+
+  {/* Vue.js - Green triangle stack */}
+  <div 
+    class="bg-white border-2 border-[#10142a] rounded-full flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform cursor-pointer overflow-hidden w-12 h-12"
+    title="Vue.js - JavaScript Framework"
+  >
+    <img src="/images/stack/vuejs.webp" alt="Vue.js framework" class="object-contain" loading="lazy" />
+  </div>
+
+  {/* Firebase - Yellow/Orange/Red flame */}
+  <div 
+    class="bg-white border-2 border-[#10142a] rounded-full flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform cursor-pointer overflow-hidden w-12 h-12"
+    title="Firebase - Google's Platform"
+  >
+    <img src="/images/stack/firebase.webp" alt="Firebase platform" class="object-contain" loading="lazy" />
+  </div>
+
+  {/* AWS - Cloud with smile arrow */}
+  <div 
+    class="bg-white border-2 border-[#10142a] rounded-full flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform cursor-pointer overflow-hidden w-12 h-12"
+    title="AWS - Amazon Web Services"
+  >
+    <img src="/images/stack/AWScloud.webp" alt="Amazon Web Services" class="object-contain" loading="lazy" />
+  </div>
+
+  {/* Plus button - Purple */}
+  <div 
+    class="bg-[#7c7ef6] rounded-full flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform cursor-pointer shadow-lg w-12 h-12"
+    title="More technologies"
+  >
+    <span class="text-white text-xs font-bold" style={{ fontSize: `${size * 0.5}px` }}>+</span>
+  </div>
+</div>
