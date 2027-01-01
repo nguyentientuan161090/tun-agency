@@ -8,17 +8,20 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 
+// Normalize locale: always use 'vi' for /vi paths
+const lang = (locale || 'en').toLowerCase().startsWith('vi') ? 'vi' : 'en';
+
 // Chat translations
-const chatStatus = t('chat', 'status', locale);
-const chatWelcome = t('chat', 'welcome', locale);
-const chatPlaceholder = t('chat', 'placeholder', locale);
-const chatError = t('chat', 'error', locale);
+const chatStatus = t('chat', 'status', lang);
+const chatWelcome = t('chat', 'welcome', lang);
+const chatPlaceholder = t('chat', 'placeholder', lang);
 ---
 
-<div id="chatBubble" class="chat-bubble-container" data-webhook-url={import.meta.env.N8N_WEBHOOK_URL} data-locale={locale}>
+<div id="chatBubble" class="chat-bubble-container" data-webhook-url={import.meta.env.N8N_WEBHOOK_URL || 'http://localhost:5678/webhook/3ebebf88-eaab-4dfc-a5e5-ade625da18a3/chat'} data-locale={lang}>
   <button 
     id="chatToggle" 
     class="chat-toggle" 
+    type="button"
     aria-label="Open chat"
   >
     <img src="/images/robot-chat.svg" alt="Robot chat" class="chat-icon" />
@@ -38,7 +41,7 @@ const chatError = t('chat', 'error', locale);
           <span class="chat-title">{chatStatus}</span>
         </div>
       </div>
-      <button id="closeChat" class="close-chat" aria-label="Close chat">
+      <button id="closeChat" class="close-chat" type="button" aria-label="Close chat">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -58,7 +61,7 @@ const chatError = t('chat', 'error', locale);
         placeholder={chatPlaceholder}
         disabled
       />
-      <button id="sendChat" class="chat-send" disabled>
+      <button id="sendChat" class="chat-send" type="button" disabled>
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -73,7 +76,7 @@ const chatError = t('chat', 'error', locale);
     position: fixed;
     bottom: 24px;
     right: 24px;
-    z-index: 50;
+    z-index: 9999;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -124,12 +127,11 @@ const chatError = t('chat', 'error', locale);
   }
 
   .chat-window {
-    width: 320px;
-    max-height: 500px;
-    background: white;
+    width: 400px;
+    height: min(560px, 70vh);
     border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
     overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
     display: none;
     animation: slideUp 0.3s ease-out;
   }
@@ -137,6 +139,11 @@ const chatError = t('chat', 'error', locale);
   .chat-window.active {
     display: flex;
     flex-direction: column;
+  }
+
+  /* Hide toggle button when chat is open */
+  .chat-bubble-container.is-open #chatToggle {
+    display: none;
   }
 
   @keyframes slideUp {
@@ -151,23 +158,28 @@ const chatError = t('chat', 'error', locale);
   }
 
   .chat-header {
-    padding: 16px;
-    background: #5b61f6;
+    padding: 12px 16px;
+    min-height: 48px;
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
     color: white;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 12px;
+    z-index: 1;
   }
 
   .chat-header-content {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex: 1;
   }
 
   .chat-avatar {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
     background: rgba(255, 255, 255, 0.2);
     border-radius: 50%;
     display: flex;
@@ -176,26 +188,22 @@ const chatError = t('chat', 'error', locale);
   }
 
   .chat-avatar svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 
   .chat-header-text {
-    display: flex;
-    flex-direction: column;
+    flex: 1;
   }
 
   .chat-title {
     font-size: 14px;
     font-weight: 600;
-  }
-
-  .chat-status {
-    font-size: 12px;
-    opacity: 0.8;
+    line-height: 1.3;
   }
 
   .close-chat {
+    flex-shrink: 0;
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -218,10 +226,10 @@ const chatError = t('chat', 'error', locale);
     flex: 1;
     padding: 16px;
     overflow-y: auto;
-    background: #f8f9fa;
+    background: #f4f5f7;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   .chat-messages::-webkit-scrollbar {
@@ -237,38 +245,41 @@ const chatError = t('chat', 'error', locale);
     border-radius: 3px;
   }
 
-  .chat-message {
+  /* Use :global() with specific ID to ensure CSS specificity wins over any global reset */
+  :global(#chatBubble .chat-message) {
     padding: 10px 14px;
-    border-radius: 12px;
+    border-radius: 14px;
     font-size: 14px;
     line-height: 1.5;
+    max-width: 82%;
   }
 
-  .chat-message-system {
+  :global(#chatBubble .chat-message-system) {
     align-self: flex-start;
-    background: white;
-    color: #374151;
-    border-bottom-left-radius: 4px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 14px 14px 14px 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 
-  .chat-message-user {
+  :global(#chatBubble .chat-message-user) {
     align-self: flex-end;
-    background: #5b61f6;
+    background: #5b5ce6;
     color: white;
-    border-bottom-right-radius: 4px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    border-radius: 14px 14px 4px 14px;
+    box-shadow: 0 2px 8px rgba(91, 92, 230, 0.2);
   }
 
   .chat-input-container {
-    padding: 16px;
-    background: white;
+    padding: 12px 16px;
+    background: #ffffff;
     border-top: 1px solid #e5e7eb;
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 8px;
   }
 
-  .chat-input {
+  :global(#chatBubble .chat-input) {
     flex: 1;
     padding: 10px 14px;
     border: 1px solid #e5e7eb;
@@ -278,15 +289,20 @@ const chatError = t('chat', 'error', locale);
     transition: border-color 0.2s;
   }
 
-  .chat-input:focus {
-    border-color: #5b61f6;
+  :global(#chatBubble .chat-input:focus) {
+    border-color: #5b5ce6;
   }
 
-  .chat-send {
+  :global(#chatBubble .chat-input:disabled) {
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+  }
+
+  :global(#chatBubble .chat-send) {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #5b61f6;
+    background: #5b5ce6;
     color: white;
     border: none;
     cursor: pointer;
@@ -295,14 +311,15 @@ const chatError = t('chat', 'error', locale);
     justify-content: center;
     transition: background 0.2s;
     pointer-events: auto;
+    flex-shrink: 0;
   }
 
-  .chat-send:hover:not(:disabled) {
-    background: #4f55e0;
+  :global(#chatBubble .chat-send:hover:not(:disabled)) {
+    background: #4f46e5;
   }
 
-  .chat-send:disabled {
-    background: #cbd5e1;
+  :global(#chatBubble .chat-send:disabled) {
+    background: #e5e7eb;
     cursor: not-allowed;
   }
 
@@ -319,7 +336,7 @@ const chatError = t('chat', 'error', locale);
 
     .chat-window {
       width: 100%;
-      max-width: 300px;
+      max-width: 90vw;
       max-height: 70vh;
     }
   }
@@ -343,22 +360,35 @@ const chatError = t('chat', 'error', locale);
       return;
     }
 
-    // Get locale from data attribute
+    // Get locale from data attribute and document
     var chatContainer = document.getElementById('chatBubble');
-    var locale = chatContainer && chatContainer.dataset ? chatContainer.dataset.locale : 'en';
+    var locale = chatContainer && chatContainer.dataset ? chatContainer.dataset.locale : 
+                 (document.documentElement.lang || (window.location.pathname.startsWith('/vi') ? 'vi' : 'en'));
 
     // Direct n8n webhook call - get from data attribute set by Astro
     var webhookUrl = (chatContainer && chatContainer.dataset && chatContainer.dataset.webhookUrl) || 'http://localhost:5678/webhook/3ebebf88-eaab-4dfc-a5e5-ade625da18a3/chat';
+
+    // Get session ID from localStorage
+    function getOrCreateSessionId() {
+      var sessionId = localStorage.getItem('n8n_chat_sessionId');
+      if (!sessionId) {
+        sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('n8n_chat_sessionId', sessionId);
+      }
+      return sessionId;
+    }
 
     // Chat messages translations
     var chatMessagesTrans = {
       en: {
         welcome: 'Hello! How can I help you?',
         error: 'An error occurred while sending the message. Please try again later.',
+        errorCORS: 'Network error. Please check your CORS configuration.',
       },
       vi: {
         welcome: 'Xin chào! Tôi có thể giúp gì cho bạn?',
         error: 'Có lỗi xảy ra khi gửi tin nhắn. Vui lòng thử lại sau.',
+        errorCORS: 'Lỗi mạng. Vui lòng kiểm tra cấu hình CORS.',
       }
     };
 
@@ -366,14 +396,17 @@ const chatError = t('chat', 'error', locale);
 
     // Toggle chat window
     function toggleChat() {
-      chatWindow.classList.toggle('active');
-      if (chatWindow.classList.contains('active')) {
+      var isOpen = chatWindow.classList.contains('active');
+      
+      if (isOpen) {
+        chatWindow.classList.remove('active');
+        chatContainer.classList.remove('is-open');
+      } else {
+        chatWindow.classList.add('active');
+        chatContainer.classList.add('is-open');
         chatInput.disabled = false;
         sendChat.disabled = false;
         chatInput.focus();
-      } else {
-        chatInput.disabled = true;
-        sendChat.disabled = true;
       }
     }
 
@@ -384,8 +417,8 @@ const chatError = t('chat', 'error', locale);
       }
     }
 
-    // Send message
-    function sendMessage() {
+    // Send message to n8n webhook
+    async function sendMessage() {
       var message = chatInput.value.trim();
       if (!message) return;
 
@@ -395,46 +428,248 @@ const chatError = t('chat', 'error', locale);
       chatInput.disabled = true;
       sendChat.disabled = true;
 
-      // Send to n8n webhook
-      var xhr = new XMLHttpRequest();
-      xhr.open('POST', webhookUrl, true);
-      xhr.setRequestHeader('Content-Type', 'application/json');
-      
-      xhr.onload = function() {
-        if (xhr.status >= 200 && xhr.status < 300) {
+      var sessionId = getOrCreateSessionId();
+      var metadata = { locale: locale };
+
+      // Log request details
+      console.log('[n8n Chat] Sending message:', { message, sessionId, metadata });
+
+      try {
+        var response = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            chatInput: message,
+            sessionId: sessionId,
+            metadata: metadata
+          })
+        });
+
+        console.log('[n8n Chat] Response status:', response.status, response.statusText);
+
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+        }
+
+        var botMessageElement = null;
+        var typingIndicatorElement = null;
+
+        // Try streaming if response.body is available
+        if (response.body) {
           try {
-            var data = JSON.parse(xhr.responseText);
-            if (data && data.response) {
-              addMessage(data.response, 'system');
+            // Create typing indicator first (visible while waiting for first content)
+            typingIndicatorElement = addTypingIndicator();
+            var decoder = new TextDecoder();
+            var reader = response.body.getReader();
+            var buffer = '';
+            var contentBuffer = '';
+            var hasContent = false;
+
+            console.log('[n8n Chat] Starting streaming response...');
+
+            while (true) {
+              var { done, value } = await reader.read();
+              if (done) break;
+
+              var chunk = decoder.decode(value, { stream: true });
+              buffer += chunk;
+
+              // Try to parse concatenated JSON from buffer
+              var result = parseConcatenatedJSON(buffer);
+              var jsonObjects = result.objects;
+              buffer = result.remaining; // Keep only the partial/unparsed part
+
+              for (var i = 0; i < jsonObjects.length; i++) {
+                var obj = jsonObjects[i];
+                console.log('[n8n Chat] Parsed object:', obj);
+
+                if (obj.type === 'item' && typeof obj.content === 'string') {
+                  contentBuffer += obj.content;
+                  hasContent = true;
+                  // Replace typing indicator with actual bot message bubble
+                  if (!botMessageElement) {
+                    removeElement(typingIndicatorElement);
+                    typingIndicatorElement = null;
+                    botMessageElement = addMessage(contentBuffer, 'system');
+                  } else {
+                    // Update existing bot message
+                    botMessageElement.textContent = contentBuffer;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                  }
+                } else if (obj.type === 'begin') {
+                  console.log('[n8n Chat] Streaming begin');
+                } else if (obj.type === 'end') {
+                  console.log('[n8n Chat] Streaming end');
+                }
+              }
             }
-          } catch (parseError) {
-            console.error('Failed to parse response:', parseError);
+
+            // Clean up typing indicator if still present
+            if (typingIndicatorElement) {
+              removeElement(typingIndicatorElement);
+            }
+
+            // If we got content from streaming, we're done
+            if (hasContent) {
+              console.log('[n8n Chat] Streaming complete:', contentBuffer);
+            } else {
+              // Fallback to text response if no items found
+              console.log('[n8n Chat] No streaming items found, falling back to text');
+              
+              // Try to parse as single JSON
+              var reply;
+              try {
+                var singleJson = JSON.parse(buffer);
+                reply = singleJson.output || singleJson.response || singleJson.message || singleJson.text || singleJson.content || '';
+                console.log('[n8n Chat] Parsed single JSON:', singleJson);
+              } catch (e) {
+                // Plain text response
+                reply = buffer.trim();
+                console.log('[n8n Chat] Plain text response:', reply);
+              }
+
+              if (reply) {
+                if (botMessageElement) {
+                  botMessageElement.textContent = reply;
+                } else {
+                  addMessage(reply, 'system');
+                }
+              } else {
+                // Remove empty bubble/indicator and show error
+                if (botMessageElement) {
+                  removeElement(botMessageElement);
+                }
+                throw new Error('Empty response');
+              }
+            }
+
+          } catch (streamError) {
+            console.error('[n8n Chat] Streaming error:', streamError);
+            // Remove empty bubble/indicator on error
+            if (botMessageElement) {
+              removeElement(botMessageElement);
+            }
+            if (typingIndicatorElement) {
+              removeElement(typingIndicatorElement);
+            }
+            throw streamError;
+          }
+        } else {
+          // Fallback: read as text if no body stream
+          var rawText = await response.text();
+          console.log('[n8n Chat] Raw response:', rawText);
+
+          var reply;
+
+          // Try to parse concatenated JSON objects (streaming format)
+          var jsonObjects = parseConcatenatedJSON(rawText);
+          
+          if (jsonObjects.length > 0) {
+            // Extract content from type:'item' objects
+            var contentPieces = [];
+            for (var i = 0; i < jsonObjects.length; i++) {
+              var obj = jsonObjects[i];
+              console.log('[n8n Chat] Parsed object:', obj);
+              
+              if (obj.type === 'item' && typeof obj.content === 'string') {
+                contentPieces.push(obj.content);
+              } else if (obj.type === 'begin') {
+                console.log('[n8n Chat] Streaming begin');
+              } else if (obj.type === 'end') {
+                console.log('[n8n Chat] Streaming end');
+              }
+            }
+            
+            if (contentPieces.length > 0) {
+              reply = contentPieces.join('');
+            } else {
+              // Fallback: try to find any content field
+              for (var j = jsonObjects.length - 1; j >= 0; j--) {
+                reply = jsonObjects[j].content || jsonObjects[j].response || jsonObjects[j].text || jsonObjects[j].message || '';
+                if (reply) break;
+              }
+            }
+          }
+
+          // If no streaming content found, try simple JSON or plain text
+          if (!reply) {
+            // Try to parse as single JSON
+            try {
+              var singleJson = JSON.parse(rawText);
+              reply = singleJson.output || singleJson.response || singleJson.message || singleJson.text || singleJson.content || '';
+              console.log('[n8n Chat] Parsed single JSON:', singleJson);
+            } catch (e) {
+              // Plain text response
+              reply = rawText.trim();
+              console.log('[n8n Chat] Plain text response:', reply);
+            }
+          }
+
+          if (reply) {
+            addMessage(reply, 'system');
+          } else {
+            console.warn('[n8n Chat] Empty response received');
             addMessage(messages.error, 'system');
           }
+        }
+
+      } catch (error) {
+        console.error('[n8n Chat] Request failed:', error);
+        
+        // Check for CORS errors
+        if (!navigator.onLine) {
+          addMessage('Không có kết nối mạng. Vui lòng kiểm tra lại.', 'system');
+        } else if (error.message.includes('Failed to fetch')) {
+          addMessage(messages.errorCORS, 'system');
         } else {
           addMessage(messages.error, 'system');
         }
+      } finally {
         chatInput.disabled = false;
         sendChat.disabled = false;
         chatInput.focus();
-      };
+      }
+    }
+
+    // Parse concatenated JSON objects (streaming format)
+    // Handles: {"type":"item","content":"How"}{"type":"item","content":" can"}
+    // Returns { objects: [], remaining: '...' } where remaining is the part after last complete object
+    function parseConcatenatedJSON(text) {
+      var objects = [];
+      var depth = 0;
+      var start = -1;
+      var lastCompleteEnd = -1;
       
-      xhr.onerror = function() {
-        console.error('Request failed:', xhr.statusText);
-        addMessage(messages.error, 'system');
-        chatInput.disabled = false;
-        sendChat.disabled = false;
-        chatInput.focus();
-      };
-      
-      xhr.send(JSON.stringify({
-        message: message,
-        timestamp: new Date().toISOString(),
-        page: {
-          url: window.location.href,
-          title: document.title
+      for (var i = 0; i < text.length; i++) {
+        var char = text[i];
+        
+        if (char === '{') {
+          if (depth === 0) {
+            start = i;
+          }
+          depth++;
+        } else if (char === '}') {
+          depth--;
+          if (depth === 0 && start !== -1) {
+            try {
+              var jsonString = text.substring(start, i + 1);
+              var obj = JSON.parse(jsonString);
+              objects.push(obj);
+              lastCompleteEnd = i + 1;
+            } catch (e) {
+              console.warn('[n8n Chat] Failed to parse JSON object:', jsonString, e);
+            }
+            start = -1;
+          }
         }
-      }));
+      }
+      
+      // Return remaining text after last complete object to avoid re-parsing
+      var remaining = lastCompleteEnd > -1 ? text.substring(lastCompleteEnd) : text;
+      
+      return { objects: objects, remaining: remaining };
     }
 
     function addMessage(text, type) {
@@ -443,6 +678,22 @@ const chatError = t('chat', 'error', locale);
       messageDiv.textContent = text;
       chatMessages.appendChild(messageDiv);
       chatMessages.scrollTop = chatMessages.scrollHeight;
+      return messageDiv;
+    }
+
+    function addTypingIndicator() {
+      var typingDiv = document.createElement('div');
+      typingDiv.className = 'chat-message chat-message-system chat-typing';
+      typingDiv.textContent = '...';
+      chatMessages.appendChild(typingDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return typingDiv;
+    }
+
+    function removeElement(el) {
+      if (el && el.parentNode) {
+        el.parentNode.removeChild(el);
+      }
     }
 
     // Setup event listeners safely - runs every time but uses idempotent remove/add
@@ -451,13 +702,13 @@ const chatError = t('chat', 'error', locale);
       chatToggle.removeEventListener('click', toggleChat);
       closeChat.removeEventListener('click', toggleChat);
       sendChat.removeEventListener('click', sendMessage);
-      chatInput.removeEventListener('keypress', handleEnter);
+      chatInput.removeEventListener('keydown', handleEnter);
 
       // Add new listeners
       chatToggle.addEventListener('click', toggleChat);
       closeChat.addEventListener('click', toggleChat);
       sendChat.addEventListener('click', sendMessage);
-      chatInput.addEventListener('keypress', handleEnter);
+      chatInput.addEventListener('keydown', handleEnter);
     }
 
     // Run setup
