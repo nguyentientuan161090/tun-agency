@@ -76,7 +76,7 @@ const chatPlaceholder = t('chat', 'placeholder', lang);
     position: fixed;
     bottom: 24px;
     right: 24px;
-    z-index: 9999;
+    z-index: 99;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -128,7 +128,7 @@ const chatPlaceholder = t('chat', 'placeholder', lang);
 
   .chat-window {
     width: 400px;
-    height: min(560px, 70vh);
+    height: min(480px, 65vh);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
@@ -335,9 +335,11 @@ const chatPlaceholder = t('chat', 'placeholder', lang);
     }
 
     .chat-window {
-      width: 100%;
-      max-width: 90vw;
-      max-height: 70vh;
+      width: calc(100vw - 32px);
+      max-width: 400px;
+      height: min(72vh, 510px);
+      right: 16px;
+      left: auto;
     }
   }
 </style>
